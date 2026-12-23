@@ -1,0 +1,35 @@
+BILDER FÜR DIE SEITE
+====================
+Lege hier deine Fotos ab. Die Seite findet sie automatisch, du musst nichts im Code ändern.
+
+SO WERDEN DIE DATEIEN BENANNT
+  <name>-1.jpg, <name>-2.jpg, <name>-3.jpg ... (bis zu 12 Bilder pro Kachel)
+  Alles klein schreiben, keine Leerzeichen, keine Umlaute. Endung am besten .jpg
+  (auch .jpeg, .png und .webp funktionieren).
+
+KACHELN IM REGISTER "MÖGLICHKEITEN"   (erscheint erst, wenn mindestens Bild 1 da ist)
+  leuchtendes-1.jpg       Leuchtendes & Deko
+  geschenke-1.jpg         Persönliche Geschenke
+  haushalt-1.jpg          Haushalt & Alltag
+  ersatzteile-1.jpg       Ersatz- & Funktionsteile
+  draussen-1.jpg          Für draussen
+  sammler-1.jpg           Modelle & Sammlerstücke
+  flexibles-1.jpg         Flexibles & Verspieltes
+  einzelstuecke-1.jpg     Einzelstücke nach Mass
+
+MATERIALIEN   (Infotext ist schon da, Bilder sind optional)
+  pla-1.jpg  petg-1.jpg  tpu-1.jpg  abs-1.jpg
+  asa-1.jpg  pa-1.jpg    pc-1.jpg   cfgf-1.jpg   (cfgf = Carbon / Glasfaser)
+
+TIPPS
+  - Bilder vor dem Hochladen verkleinern: etwa 1600 Pixel Breite, unter 500 KB pro Bild.
+  - Die Reihenfolge ergibt sich aus der Nummer. Es darf keine Nummer fehlen:
+    gibt es -3 nicht, werden -4 und höher nicht mehr gezeigt.
+
+FILAMENT-SEITE VERLINKEN (später)
+  In index.html die Zeile  var FILAMENT_PAGE='';  suchen und den Dateinamen
+  der neuen Seite eintragen, z.B.  var FILAMENT_PAGE='filamente.html';
+  Danach erscheint der Link bei den Materialien automatisch.
+
+HOCHLADEN AUF GITHUB
+  Im Repository: Add file > Upload files > den ganzen Ordner "bilder" ins Fenster ziehen > Commit changes.
