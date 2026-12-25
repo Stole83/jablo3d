@@ -72,5 +72,10 @@
     "geschenke": [
       "bilder/geschenke-1.mp4"
     ]
+  },
+  "zaehler": {
+    "stunden": 1225,
+    "modelle": 356,
+    "stand": "Dezember 2026"
   }
 }

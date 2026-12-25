@@ -66,6 +66,11 @@ h1 em{font-style:normal;color:#4cc3d9}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:19px 14px 17px;color:#8aa0aa;font:600 .93rem system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .tab:hover{color:#eaf2f5}.tab[aria-selected="true"]{color:#4cc3d9;border-color:#4cc3d9}
 @media(max-width:700px){.nw{gap:8px}.nw .logo .lt{display:none}.tabs{justify-content:flex-start}.tab{padding:19px 10px 17px;font-size:.88rem}#tg{width:52px;height:30px}#tg i{width:22px;height:22px;top:3px}:root[data-theme="dark"] #tg i{transform:translateX(22px)}}
+.zl{background:#0a1013;border-top:1px solid #1e2d34;padding:26px 0 18px}
+.zg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.zg b{display:block;font:800 clamp(1.7rem,6vw,2.8rem)/1.1 system-ui,sans-serif;color:#4cc3d9;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.zg small{color:#8aa0aa;font-size:.85rem}
+.zs{margin:12px 0 0;text-align:center;font:.72rem ui-monospace,Menlo,Consolas,monospace;color:#5d737d}
 .werk{padding:34px 0 0}
 .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .vids figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -189,9 +194,14 @@ button.fact.tile em{margin:0;padding:0 16px 14px}
 </div></div>
 
 
+<section class="zl" id="zl"><div class="wrap"><div class="zg">
+<div><b class="cnt" data-z="stunden" data-n="1225">1’225</b><small>Stunden gedruckt</small></div>
+<div><b class="cnt" data-z="modelle" data-n="356">356</b><small>Modelle gedruckt</small></div>
+<div><b class="cnt" data-z="jahre" data-n="10" data-s="+">10+</b><small>Jahre 3D-Druck</small></div>
+</div><p class="zs" id="zs">Zahlen aus meinem MakerWorld-Profil</p></div></section>
 <section class="werk" id="werk" hidden><div class="wrap">
-<h2>Live aus der Werkstatt</h2>
-<p class="sub">Zeitraffer direkt vom Druckbett: So entstehen die Teile, Schicht für Schicht.</p>
+<h2>Einblick in die Werkstatt</h2>
+<p class="sub">Zeitraffer vom Druckbett: So entstehen die Teile, Schicht für Schicht.</p>
 <div class="vids" id="vids"></div>
 </div></section>
 <div id="anchor"></div>
@@ -235,8 +245,8 @@ button.fact.tile em{margin:0;padding:0 16px 14px}
   <h2>Über mich</h2>
   <p class="sub">Vom ersten wackeligen Druck bis zur Maschine, die einfach läuft.</p>
   <div class="stats">
-    <div class="stat"><b>356</b><small>Modelle gedruckt (MakerWorld)</small></div>
-    <div class="stat"><b>1’225 h</b><small>Druckzeit erfasst</small></div>
+    <div class="stat"><b data-z="modelle">356</b><small>Modelle gedruckt (MakerWorld)</small></div>
+    <div class="stat"><b data-z="stunden" data-s=" h">1’225 h</b><small>Druckzeit erfasst</small></div>
     <div class="stat"><b>Ab 1 Stück</b><small>Einzelstücke möglich</small></div>
   </div>
   <div class="story">
@@ -343,7 +353,7 @@ var EM0='stojan.jablanovic@gmx.ch';
 function esc2(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function photo(k){var l=((window.BILDER||{})[k]||[]).filter(function(u){return !isVid(u)});return l.length?l[0]:''}
 
-/* Werkstatt-Streifen: alle Videos aus den Galerien */
+/* Zaehler + Werkstatt-Streifen */
 var VL={ersatzteile:'Funktionsteile',haushalt:'Haushalt',einzelstuecke:'Einzelstück',geschenke:'Geschenke',leuchtendes:'Leuchtendes',draussen:'Draussen',sammler:'Sammler',flexibles:'Flexibles'},VO=['ersatzteile','haushalt','einzelstuecke','geschenke','leuchtendes','draussen','sammler','flexibles'],vio=null;
 function buildWerk(){var B=window.BILDER||{},items=[],keys=VO.concat(Object.keys(B).filter(function(k){return VO.indexOf(k)<0&&k.indexOf('p-')!==0}));
  keys.forEach(function(k){(B[k]||[]).forEach(function(u){if(isVid(u))items.push([k,u])})});
@@ -356,7 +366,19 @@ function buildWerk(){var B=window.BILDER||{},items=[],keys=VO.concat(Object.keys
  sec.hidden=false;
  if(!red&&'IntersectionObserver' in window){vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
   [].forEach.call(box.querySelectorAll('video'),function(v){vio.observe(v)})}}
+
+/* Zaehler */
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'’')}
+var zdone=false;
+function runCnt(){if(zdone)return;zdone=true;var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ [].forEach.call(document.querySelectorAll('.cnt'),function(e){var n=+e.dataset.n,sf=e.dataset.s||'';if(red){e.textContent=fmt(n)+sf;return}
+  var t0=performance.now(),D=1800;(function f(ts){var p=Math.min(1,(ts-t0)/D),q=1-Math.pow(1-p,3);e.textContent=fmt(n*q)+(p>=1?sf:'');if(p<1)requestAnimationFrame(f)})(t0)})}
+function initCnt(){var z=document.getElementById('zl');if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();runCnt()}},{threshold:.4});o.observe(z)}else runCnt()}
+function applyZ(z){z=z||{};[].forEach.call(document.querySelectorAll('[data-z]'),function(e){var v=z[e.dataset.z];if(v!=null&&v!==''&&!isNaN(+v)){e.dataset.n=+v;if(zdone)e.textContent=fmt(+v)+(e.dataset.s||'');else e.textContent=fmt(+v)+(e.dataset.s||'')}});
+ if(z.stand)document.getElementById('zs').textContent='Zahlen aus meinem MakerWorld-Profil · Stand '+z.stand}
+initCnt();
 function applyData(d){
+ applyZ(d.zaehler);
  window.BILDER=d.bilder||{};
  var bn=document.getElementById('bn');if(d.banner&&d.banner.on&&d.banner.text){bn.textContent=d.banner.text;bn.hidden=false}
  var P=d.produkte||{};
