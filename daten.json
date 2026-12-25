@@ -46,6 +46,7 @@
   "filamentOff": [],
   "bilder": {
     "ersatzteile": [
+      "bilder/ersatzteile-3.mp4",
       "bilder/ersatzteile-1.jpg",
       "bilder/ersatzteile-2.jpg"
     ],
@@ -53,6 +54,7 @@
       "bilder/flexibles-1.jpg"
     ],
     "haushalt": [
+      "bilder/haushalt-5.mp4",
       "bilder/haushalt-1.jpg",
       "bilder/haushalt-2.jpg",
       "bilder/haushalt-3.jpg",
@@ -63,8 +65,12 @@
       "bilder/leuchtendes-2.jpg"
     ],
     "einzelstuecke": [
+      "bilder/einzelstuecke-3.mp4",
       "bilder/einzelstuecke-1.jpg",
       "bilder/einzelstuecke-2.jpg"
+    ],
+    "geschenke": [
+      "bilder/geschenke-1.mp4"
     ]
   }
 }
