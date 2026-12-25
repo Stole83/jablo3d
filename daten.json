@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "email": "stojan.jablanovic@gmx.ch",
+ "banner": {
+  "on": false,
+  "text": ""
+ },
+ "info": {
+  "lieferzeit": "",
+  "versand": "",
+  "zahlung": ""
+ },
+ "produkte": {},
+ "extra": [],
+ "filamentOff": [],
+ "bilder": {
+  "ersatzteile": [
+   "bilder/ersatzteile-1.jpg"
+  ],
+  "flexibles": [
+   "bilder/flexibles-1.jpg"
+  ],
+  "haushalt": [
+   "bilder/haushalt-1.jpg"
+  ],
+  "leuchtendes": [
+   "bilder/leuchtendes-1.jpg",
+   "bilder/leuchtendes-2.jpg"
+  ]
+ }
+}
