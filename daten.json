@@ -10,7 +10,38 @@
   "versand": "",
   "zahlung": ""
  },
- "produkte": {},
+ "produkte": {
+  "led": {
+   "preis": "ab CHF 29.–",
+   "status": "",
+   "aktiv": true
+  },
+  "seife": {
+   "preis": "CHF 6.–",
+   "status": "",
+   "aktiv": true
+  },
+  "anhaenger": {
+   "preis": "ab CHF 8.–",
+   "status": "",
+   "aktiv": true
+  },
+  "halter": {
+   "preis": "ab CHF 9.–",
+   "status": "",
+   "aktiv": true
+  },
+  "flexi": {
+   "preis": "CHF 9.–",
+   "status": "",
+   "aktiv": true
+  },
+  "technik": {
+   "preis": "auf Anfrage",
+   "status": "",
+   "aktiv": true
+  }
+ },
  "extra": [],
  "filamentOff": [],
  "bilder": {
