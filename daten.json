@@ -71,6 +71,12 @@
     ],
     "geschenke": [
       "bilder/geschenke-1.mp4"
+    ],
+    "werkstatt": [
+      "bilder/werkstatt-1.mp4",
+      "bilder/werkstatt-2.mp4",
+      "bilder/werkstatt-3.mp4",
+      "bilder/werkstatt-4.mp4"
     ]
   },
   "zaehler": {

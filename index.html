@@ -355,14 +355,13 @@ function photo(k){var l=((window.BILDER||{})[k]||[]).filter(function(u){return !
 
 /* Zaehler + Werkstatt-Streifen */
 var VL={ersatzteile:'Funktionsteile',haushalt:'Haushalt',einzelstuecke:'Einzelstück',geschenke:'Geschenke',leuchtendes:'Leuchtendes',draussen:'Draussen',sammler:'Sammler',flexibles:'Flexibles'},VO=['ersatzteile','haushalt','einzelstuecke','geschenke','leuchtendes','draussen','sammler','flexibles'],vio=null;
-function buildWerk(){var B=window.BILDER||{},items=[],keys=VO.concat(Object.keys(B).filter(function(k){return VO.indexOf(k)<0&&k.indexOf('p-')!==0}));
- keys.forEach(function(k){(B[k]||[]).forEach(function(u){if(isVid(u))items.push([k,u])})});
+function buildWerk(){var B=window.BILDER||{},items=(B.werkstatt||[]).filter(isVid).map(function(u){return ['werkstatt',u]});
  var box=document.getElementById('vids'),sec=document.getElementById('werk');box.innerHTML='';if(vio){vio.disconnect();vio=null}
  if(!items.length){sec.hidden=true;return}
  var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  items.slice(0,8).forEach(function(it){var f=document.createElement('figure'),v=document.createElement('video');
-  v.src=it[1]+'#t=0.1';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.controls=red;v.setAttribute('aria-label','Zeitraffer: '+(VL[it[0]]||it[0]));
-  var c=document.createElement('figcaption');c.textContent=VL[it[0]]||it[0];f.appendChild(v);f.appendChild(c);box.appendChild(f)});
+  v.src=it[1]+'#t=0.1';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.controls=red;v.setAttribute('aria-label','Zeitraffer aus der Werkstatt');
+  f.appendChild(v);box.appendChild(f)});
  sec.hidden=false;
  if(!red&&'IntersectionObserver' in window){vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});
   [].forEach.call(box.querySelectorAll('video'),function(v){vio.observe(v)})}}
